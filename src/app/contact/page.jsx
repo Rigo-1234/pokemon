@@ -1,14 +1,44 @@
+"use client"
 import Navbar from "@/components/navbarComponent/Navbar";
 import { FaHeart } from "react-icons/fa";
+import { ToastContainer, toast } from 'react-toastify';
+import React, { useRef } from 'react';
+import emailjs from '@emailjs/browser';
+
 
 const page = () => {
+  const notify = () => toast('Wow so easy !');
+
+  
+  const form = useRef();
+
+  const sendEmail = () => {
+    // e.preventDefault();
+
+    emailjs
+      .sendForm('service_26xmsf1', 'template_r47slkb', form.current, {
+        publicKey: 'mCFBTNj8fE-0cc9vL',
+      })
+      .then(
+        () => {
+          console.log('SUCCESS!');
+          toast.success('email successfully sent !')
+        },
+        (error) => {
+          console.log('FAILED...', error.text);
+          toast.error('email not send !')
+        },
+      );
+    
+  };
+
     return (
         <>
         <Navbar />
         <div className="min-h-screen bg-gray-100 flex items-center justify-center p-6">
-          {/* <ToastContainer
+           <ToastContainer
             position="top-center"
-          />  */}
+          />  
       <div className="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col md:flex-row w-full max-w-5xl">
         
         {/* Left Side Image */}
@@ -21,7 +51,7 @@ const page = () => {
         </div>
 
         {/* Right Side Form */}
-        <div className="md:w-1/2 p-8">
+        <form ref={ form } className="md:w-1/2 p-8">
           <h2 className="text-3xl font-bold text-gray-800 mb-6">Contact Us</h2>
           <div className="space-y-4">
             <div>
@@ -62,13 +92,13 @@ const page = () => {
             </div>
             <button
                type="button"
-            //    onClick={()=>notify()}
+               onClick={()=>sendEmail()}
               className="w-full bg-[#F6C63E] text-white py-2 rounded-md hover:bg-amber-700 transition"
             >
               Send Message
             </button>
           </div>
-        </div>
+        </form>
       </div>
     </div>
        </>
